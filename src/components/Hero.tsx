@@ -16,25 +16,6 @@ export const Hero: React.FC = () => {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const handleDownloadCV = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    try {
-      const response = await fetch('/CV_Jose_Luis_Guzman.pdf');
-      if (!response.ok) throw new Error('Network error');
-      const blob = await response.blob();
-      const blobUrl = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      link.download = 'CV_Jose_Luis_Guzman.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => window.URL.revokeObjectURL(blobUrl), 1000);
-    } catch {
-      window.location.href = '/CV_Jose_Luis_Guzman.pdf';
-    }
-  };
-
   return (
     <section id="inicio" className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
@@ -95,9 +76,9 @@ export const Hero: React.FC = () => {
 
             <a
               id="hero-cta-cv"
-              href="/CV_Jose_Luis_Guzman.pdf"
+              href={profileInfo.cvDownloadUrl}
               download="CV_Jose_Luis_Guzman.pdf"
-              onClick={handleDownloadCV}
+              type="application/pdf"
               title="Descargar Currículum Vitae (PDF)"
               className="rk-btn"
             >
@@ -135,7 +116,7 @@ export const Hero: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--rk-border)] bg-[var(--rk-bg-card)]/60 text-[var(--rk-text-muted)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--rk-border-strong)] hover:text-[var(--rk-cyan)]"
-                title="Sitio Web Oficial (www.ruisu.tech)"
+                title="Portafolio Web (portfolio.ruisu.tech)"
               >
                 <Globe className="h-[18px] w-[18px]" />
               </a>

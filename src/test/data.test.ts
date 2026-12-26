@@ -31,6 +31,18 @@ describe('portfolioData', () => {
       const featured = projectsData.filter((p) => p.featured);
       expect(featured.length).toBeGreaterThan(0);
     });
+
+    it('should highlight the three main case studies', () => {
+      const caseStudies = projectsData.filter((p) => p.caseStudy);
+      expect(caseStudies.map((p) => p.title)).toEqual(['Fimaza', 'NextWAIFU', 'ConverSAfe']);
+      caseStudies.forEach((project) => {
+        expect(project.problem).toBeTruthy();
+        expect(project.approach).toBeTruthy();
+        expect(project.githubUrl).toBeTruthy();
+      });
+      expect(caseStudies[0].demoUrl).toBe('https://fimaza.ruisu.tech');
+      expect(caseStudies[1].demoUrl).toBeTruthy();
+    });
   });
 
   describe('skillsData', () => {
@@ -84,6 +96,7 @@ describe('portfolioData', () => {
       expect(profileInfo.email).toBeTruthy();
       expect(profileInfo.githubUrl).toBeTruthy();
       expect(profileInfo.linkedinUrl).toBeTruthy();
+      expect(profileInfo.websiteUrl).toBe('https://portfolio.ruisu.tech');
     });
   });
 });

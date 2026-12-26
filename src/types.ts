@@ -7,7 +7,11 @@ export interface Project {
   category: 'Fullstack' | 'Mobile' | 'AI' | 'Frontend' | 'Backend';
   tags: string[];
   githubUrl: string;
+  demoUrl?: string;
   featured: boolean;
+  caseStudy?: boolean;
+  problem?: string;
+  approach?: string;
   metrics?: { label: string; value: string }[];
   keyFeatures: string[];
   architecture?: string[];

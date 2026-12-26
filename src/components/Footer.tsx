@@ -61,6 +61,15 @@ export const Footer: React.FC = () => {
                 {item.label}
               </a>
             ))}
+            <a
+              id="footer-root-link"
+              href="https://ruisu.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--rk-text-muted)] transition-colors hover:text-[var(--rk-sky)]"
+            >
+              ← ruisu.tech
+            </a>
           </nav>
 
           <button
@@ -125,7 +134,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-transparent text-[var(--rk-text-muted)] transition-colors hover:border-[var(--rk-border)] hover:text-[var(--rk-cyan)]"
-                title="Sitio Web (www.ruisu.tech)"
+                title="Portafolio Web (portfolio.ruisu.tech)"
               >
                 <Globe className="h-3.5 w-3.5" />
               </a>

@@ -107,6 +107,17 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSec
           {/* Right Actions */}
           <div className="hidden items-center gap-2 md:flex">
             <a
+              id="nav-root-link"
+              href="https://ruisu.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Volver a ruisu.tech"
+              className="mr-1 hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--rk-text-muted)] transition-colors hover:text-[var(--rk-sky)] lg:inline-flex"
+            >
+              ← ruisu.tech
+            </a>
+
+            <a
               id="nav-github-link"
               href={profileInfo.githubUrl}
               target="_blank"
@@ -195,6 +206,16 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSec
               >
                 <Github className="h-4 w-4" />
                 <span>Explorar GitHub</span>
+              </a>
+
+              <a
+                id="mobile-root-link"
+                href="https://ruisu.tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rk-btn w-full"
+              >
+                <span>← ruisu.tech</span>
               </a>
 
               <a

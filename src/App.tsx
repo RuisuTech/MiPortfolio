@@ -8,34 +8,47 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('portfolio-theme');
-      if (savedTheme) {
-        return savedTheme === 'dark';
-      }
-      return true;
-    }
-    return true;
-  });
+  const [isDark, setIsDark] = useState<boolean>(true);
+  const [themeReady, setThemeReady] = useState<boolean>(false);
 
   const [activeSection, setActiveSection] = useState<string>('inicio');
   const [scrollProgress, setScrollProgress] = useState<number>(0);
 
+  // Load saved theme after hydration so SSR markup stays deterministic
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      root.classList.remove('light');
-      root.setAttribute('data-theme', 'dark');
-      localStorage.setItem('portfolio-theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      root.classList.add('light');
-      root.setAttribute('data-theme', 'light');
-      localStorage.setItem('portfolio-theme', 'light');
+    try {
+      const savedTheme = window.localStorage?.getItem('portfolio-theme');
+      if (savedTheme === 'light') {
+        setIsDark(false);
+      }
+    } catch {
+      // Storage unavailable: keep default dark theme
     }
-  }, [isDark]);
+    setThemeReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!themeReady) return;
+    const root = document.documentElement;
+    try {
+      if (isDark) {
+        root.classList.add('dark');
+        root.classList.remove('light');
+        root.setAttribute('data-theme', 'dark');
+        window.localStorage?.setItem('portfolio-theme', 'dark');
+      } else {
+        root.classList.remove('dark');
+        root.classList.add('light');
+        root.setAttribute('data-theme', 'light');
+        window.localStorage?.setItem('portfolio-theme', 'light');
+      }
+    } catch {
+      // Storage unavailable: still apply theme classes
+      root.classList.toggle('dark', isDark);
+      root.classList.toggle('light', !isDark);
+      root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    }
+  }, [isDark, themeReady]);
 
   useEffect(() => {
     const sectionIds = ['inicio', 'proyectos', 'tecnologias', 'perfil', 'contacto'];

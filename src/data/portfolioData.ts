@@ -17,7 +17,7 @@ export const profileInfo: ProfileInfo = {
   availability: "",
   githubUrl: "https://github.com/RuisuTech",
   linkedinUrl: "https://www.linkedin.com/in/ruisutech",
-  websiteUrl: "https://www.ruisu.tech",
+  websiteUrl: "https://portfolio.ruisu.tech",
   avatarUrl: "https://avatars.githubusercontent.com/u/138331809?v=4",
   cvDownloadUrl: "/CV_Jose_Luis_Guzman.pdf",
   stats: {
@@ -33,37 +33,114 @@ export const DEFAULT_PROJECT_IMAGE = "https://avatars.githubusercontent.com/u/13
 export const DEFAULT_PROJECT_BANNER = "/project-default.svg";
 
 export const projectsData: Project[] = [
-  // ── 2026 ──────────────────────────────────────────────
+  // ── Casos de estudio principales ──────────────────────
   {
-    id: "nextwaifu-ai-mobile",
-    title: "NextWAIFU",
-    tagline: "Compañera virtual con IA reactiva y avatares dinámicos",
-    description: "Aplicación móvil con React Native y Google Gemini que cambia de expresión según la emoción.",
-    fullDescription: "Aplicación móvil con React Native (Expo) y TypeScript que integra la API de Google Gemini. Incluye avatares reactivos, temas claro/oscuro y persistencia con AsyncStorage.",
-    category: "AI",
-    tags: ["Google Gemini", "React Native", "TypeScript", "Expo", "AsyncStorage", "Mobile UI"],
-    githubUrl: "https://github.com/RuisuTech/NextWAIFU",
+    id: "fimaza-mobile",
+    title: "Fimaza",
+    tagline: "Inventario y ventas multiplataforma para negocios de calzado",
+    description: "Sistema de inventario, ventas, compras y almacén para negocios de calzado, con una sola base de código para web, Android e iOS.",
+    fullDescription: "Aplicación multiplataforma para gestión de inventario, ventas, compras y almacén de negocios de calzado. Construida con Expo SDK 54, React Native, React 19 y TypeScript estricto; usa Supabase (PostgreSQL, Auth, RLS y Edge Functions) como backend y Playwright para pruebas E2E. En producción en https://fimaza.ruisu.tech.",
+    category: "Mobile",
+    tags: ["Expo", "React Native", "TypeScript", "Supabase", "PostgreSQL", "Playwright"],
+    githubUrl: "https://github.com/RuisuTech/Fimaza",
+    demoUrl: "https://fimaza.ruisu.tech",
+    caseStudy: true,
     featured: true,
     year: "2026",
     stars: 1,
+    problem: "Los negocios de calzado necesitaban controlar stock, ventas, compras y guías en un solo flujo, sin depender de planillas ni perder trazabilidad entre tienda y almacén.",
+    approach: "Expo + React Native con TypeScript estricto y Supabase (PostgreSQL, Auth y RLS). RPCs transaccionales con bloqueo FOR UPDATE garantizan que el stock solo cambie con ventas, guías o ajustes; Playwright cubre los flujos E2E.",
     metrics: [
-      { label: "Modelo IA", value: "Gemini 2.5" },
-      { label: "Emociones", value: "5 Estados" },
-      { label: "Framework", value: "React Native" }
+      { label: "Plataformas", value: "Web / Android / iOS" },
+      { label: "Backend", value: "Supabase" },
+      { label: "Testing", value: "Playwright E2E" }
     ],
     keyFeatures: [
-      "Integración con la API de Google Gemini para generación de respuestas contextuales",
-      "Avatares reactivos que cambian de ilustración según el estado de la respuesta",
-      "Soporte para tema claro y oscuro con colores de acento configurables",
-      "Persistencia de preferencias del usuario mediante AsyncStorage"
+      "Base de código unificada con Expo, React Native y TypeScript estricto",
+      "Roles diferenciados (administrador, vendedor, almacenero, jefe de ventas) con RLS y RPCs",
+      "Flujo de ventas con boleta y guía de salida; compras con guía de entrada y factura",
+      "Stock consistente: solo cambia con ventas, guías o ajustes de inventario",
+      "Pruebas E2E con Playwright sobre los flujos críticos en producción"
     ],
     architecture: [
-      "Frontend: React Native con Expo y TypeScript",
-      "API: Google Gemini con prompts estructurados",
-      "Persistencia: AsyncStorage para almacenamiento local"
+      "App: Expo SDK 54, React Native 0.81, expo-router y TypeScript estricto",
+      "Backend: Supabase PostgreSQL con Auth, RLS y Edge Functions",
+      "Calidad y despliegue: Playwright E2E, export web en Vercel y builds Android/iOS"
+    ],
+    image: "/assets/mockups/fimaza-showcase.png"
+  },
+  {
+    id: "nextwaifu-ai-mobile",
+    title: "NextWAIFU",
+    tagline: "Compañera virtual con IA y avatar reactivo a emociones",
+    description: "Aplicación móvil y web con React Native, Expo y Google Gemini que adapta el avatar según la emoción detectada.",
+    fullDescription: "Aplicación móvil y web construida con React Native (Expo), React 19 y TypeScript que integra la API de Google Gemini para conversar con una compañera virtual empática. El avatar cambia según la emoción detectada en la respuesta, la API key se protege con un proxy serverless y la experiencia se despliega en web y Android.",
+    category: "AI",
+    tags: ["Google Gemini", "React Native", "Expo", "TypeScript", "Vercel Edge", "ElevenLabs"],
+    githubUrl: "https://github.com/RuisuTech/NextWAIFU",
+    demoUrl: "https://nextwaifu.vercel.app",
+    caseStudy: true,
+    featured: true,
+    year: "2026",
+    stars: 1,
+    problem: "Las apps de chat con IA suelen reducirse a texto; faltaba una experiencia cercana donde la respuesta tuviera presencia visual y emocional consistente en móvil y web.",
+    approach: "React Native + Expo con TypeScript y Google Gemini; un parser de emociones mapea cada respuesta a uno de 6 avatares. La API key queda detrás de un proxy en Vercel Edge Function, ElevenLabs añade voz con fallback al sistema y AsyncStorage conserva la configuración.",
+    metrics: [
+      { label: "Modelo IA", value: "Google Gemini" },
+      { label: "Avatar reactivo", value: "6 emociones" },
+      { label: "Plataformas", value: "Web / Android" }
+    ],
+    keyFeatures: [
+      "Chat con Google Gemini y prompts personalizables (nombre, identidad y personalidad)",
+      "Avatar que cambia de expresión según la emoción detectada en la respuesta",
+      "Proxy serverless en Vercel para proteger la API key de Gemini",
+      "Voz opcional con ElevenLabs y fallback a la voz del sistema",
+      "Tema claro/oscuro y persistencia de preferencias con AsyncStorage"
+    ],
+    architecture: [
+      "Frontend: React Native 0.81, Expo SDK 54, Expo Router y TypeScript",
+      "IA: Google Gemini + parser de emociones; ElevenLabs opcional",
+      "Infraestructura: Edge Function proxy en Vercel, AsyncStorage y despliegue web/Android"
     ],
     image: "/assets/mockups/NextWAIFU.png"
   },
+  {
+    id: "conversafe-ai-powered",
+    title: "ConverSAfe",
+    tagline: "Salas de chat en tiempo real con análisis de conversaciones por IA",
+    description: "Plataforma full stack de salas de chat con roles, mensajería en tiempo real y un asistente que analiza las conversaciones con IA.",
+    fullDescription: "Proyecto colaborativo full stack que combina un frontend en React y Vite con un backend Node.js/Express, MongoDB y Socket.IO, además de un microservicio en Python (FastAPI) que analiza las conversaciones con Google Gemini. La autenticación JWT con roles diferencia administradores y usuarios, y todo el stack se orquesta con Docker Compose.",
+    category: "Fullstack",
+    tags: ["React", "Vite", "Node.js", "Express", "MongoDB", "Socket.IO", "FastAPI", "Google Gemini", "Docker"],
+    githubUrl: "https://github.com/conversafe/ConverSAfe-AI-Powered",
+    caseStudy: true,
+    featured: true,
+    year: "2025",
+    stars: 1,
+    problem: "En salas de chat concurridas es difícil seguir el contexto y obtener señales útiles de la conversación; se necesitaba una plataforma que uniera mensajería en vivo con análisis asistido por IA.",
+    approach: "Backend Express + MongoDB para salas, usuarios y métricas; Socket.IO para mensajería en tiempo real; microservicio FastAPI + Gemini para analizar la conversación; JWT y roles para separar administración y participación; Docker Compose para orquestar todo el stack.",
+    metrics: [
+      { label: "Tiempo real", value: "Socket.IO" },
+      { label: "IA", value: "FastAPI + Gemini" },
+      { label: "Entorno", value: "Docker Compose" }
+    ],
+    keyFeatures: [
+      "Salas de chat con participantes y mensajería en tiempo real vía Socket.IO",
+      "Panel de administración con creación de canales, roles y métricas de uso",
+      "Microservicio de análisis conversacional con FastAPI y Google Gemini",
+      "Autenticación JWT, recuperación de cuenta y control de roles",
+      "Orquestación completa del stack con Docker Compose"
+    ],
+    architecture: [
+      "Frontend: React 19, Vite y TypeScript con Tailwind CSS",
+      "Backend: Node.js + Express, MongoDB, JWT y Socket.IO",
+      "IA y datos: microservicio Python (FastAPI) con Google Gemini",
+      "Entorno: Docker Compose para frontend, backend, data y MongoDB"
+    ],
+    image: DEFAULT_PROJECT_IMAGE
+  },
+
+  // ── 2026 ──────────────────────────────────────────────
   {
     id: "vetcare-mobile",
     title: "VetCare",
@@ -92,35 +169,6 @@ export const projectsData: Project[] = [
       "Estructura: Componentes modulares y separación de vistas"
     ],
     image: "/assets/mockups/vetcare-showcase.png"
-  },
-  {
-    id: "fimaza-mobile",
-    title: "Fimaza",
-    tagline: "Inventario de calzado multiplataforma",
-    description: "Control de existencias de calzado con código compartido para iOS, Android y Web.",
-    fullDescription: "Proyecto en IDAT con código compartido en TypeScript y React Native para iOS, Android y Web. Registra entradas, salidas y existencias de calzado.",
-    category: "Mobile",
-    tags: ["iOS", "Android", "Web", "TypeScript", "React Native", "IDAT"],
-    githubUrl: "https://github.com/RuisuTech/Fimaza",
-    featured: true,
-    year: "2026",
-    stars: 1,
-    metrics: [
-      { label: "Plataformas", value: "iOS / Android / Web" },
-      { label: "Gestión", value: "Stock y Entradas" },
-      { label: "Tecnología", value: "React Native" }
-    ],
-    keyFeatures: [
-      "Base de código unificada en TypeScript para múltiples plataformas",
-      "Registro de entradas y salidas de calzado",
-      "Catálogo de productos con detalle de existencias por modelo",
-      "Interfaz táctil diseñada para consulta rápida"
-    ],
-    architecture: [
-      "Frontend: TypeScript y React Native con Expo",
-      "Lógica: Servicios modulares para el manejo de datos de inventario"
-    ],
-    image: "/assets/mockups/fimaza-showcase.png"
   },
   {
     id: "clinica-api-dotnet",
@@ -512,11 +560,12 @@ export const experienceData: Experience[] = [
     type: "Remoto",
     summary: "Desarrollo y publicación de proyectos personales y de código abierto en GitHub, aplicando tecnologías modernas de frontend, backend y mobile.",
     achievements: [
-      "Desarrollo de NextWAIFU, aplicación móvil construida con React Native (Expo), TypeScript e integración con la API de Google Gemini.",
-      "Implementación de NextCARD, interfaz interactiva con extracción de color dominante y cálculo de contraste para legibilidad.",
-      "Despliegue y configuración de proyectos web en plataformas como Vercel."
+      "Desarrollo de Fimaza, sistema multiplataforma de inventario y ventas con Expo, React Native, TypeScript, Supabase y pruebas E2E con Playwright.",
+      "Desarrollo de NextWAIFU, aplicación móvil y web construida con React Native (Expo), TypeScript, Google Gemini, avatar reactivo y voz opcional con ElevenLabs.",
+      "Participación en ConverSAfe-AI-Powered, plataforma colaborativa de salas de chat con Socket.IO, Express, MongoDB y análisis de conversaciones con FastAPI + Gemini.",
+      "Implementación de NextCARD, interfaz interactiva con extracción de color dominante y cálculo de contraste para legibilidad."
     ],
-    techStack: ["React Native", "Expo", "Google Gemini", "TypeScript", "React", "Tailwind CSS", "Vercel", "Git"]
+    techStack: ["React Native", "Expo", "Google Gemini", "TypeScript", "React", "Supabase", "Socket.IO", "Docker", "Tailwind CSS", "Vercel", "Git"]
   },
   {
     id: "exp-2",

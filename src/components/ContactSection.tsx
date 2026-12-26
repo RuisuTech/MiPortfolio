@@ -168,7 +168,7 @@ export const ContactSection: React.FC = () => {
                     </div>
                     <div className="min-w-0">
                       <span className="rk-eyebrow block text-[9px] text-[var(--rk-text-faint)]">
-                        Sitio web
+                        Portafolio web
                       </span>
                       <span className="block truncate text-[13px] font-medium text-[var(--rk-text)]">
                         {profileInfo.websiteUrl.replace('https://', '').replace(/\/$/, '')}

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Github, Star, Cpu, Layers, CheckCircle, Calendar, ArrowUpRight } from 'lucide-react';
+import { X, Github, Star, Cpu, Layers, CheckCircle, Calendar, ArrowUpRight, Target } from 'lucide-react';
 import { Project } from '../types';
 import { DEFAULT_PROJECT_IMAGE, DEFAULT_PROJECT_BANNER } from '../data/portfolioData';
 
@@ -117,17 +117,32 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         <div className="space-y-7 p-6 sm:p-7">
           {/* Links & Stars */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--rk-border)] pb-5">
-            <a
-              id="modal-project-github"
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rk-btn py-2.5"
-            >
-              <Github className="h-3.5 w-3.5" />
-              <span>Repo GitHub</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              {project.demoUrl && (
+                <a
+                  id="modal-project-demo"
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rk-btn rk-btn-primary py-2.5"
+                >
+                  <span>Ver demo</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+
+              <a
+                id="modal-project-github"
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rk-btn py-2.5"
+              >
+                <Github className="h-3.5 w-3.5" />
+                <span>Repo GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
 
             {project.stars && (
               <span className="rk-chip rk-chip-gold">
@@ -136,6 +151,38 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </span>
             )}
           </div>
+
+          {/* Problem */}
+          {project.problem && (
+            <div>
+              <div className="mb-3 flex items-center gap-3">
+                <h3 className="rk-eyebrow flex items-center gap-2 text-[var(--rk-text-faint)]">
+                  <Target className="h-3.5 w-3.5 text-[var(--rk-cyan)]" />
+                  Problema
+                </h3>
+                <span className="rk-rule" aria-hidden="true" />
+              </div>
+              <p className="text-sm leading-[1.85] text-[var(--rk-text-muted)] sm:text-[15px]">
+                {project.problem}
+              </p>
+            </div>
+          )}
+
+          {/* Technical Decisions */}
+          {project.approach && (
+            <div>
+              <div className="mb-3 flex items-center gap-3">
+                <h3 className="rk-eyebrow flex items-center gap-2 text-[var(--rk-text-faint)]">
+                  <Layers className="h-3.5 w-3.5 text-[var(--rk-blue)]" />
+                  Decisiones técnicas
+                </h3>
+                <span className="rk-rule" aria-hidden="true" />
+              </div>
+              <p className="text-sm leading-[1.85] text-[var(--rk-text-muted)] sm:text-[15px]">
+                {project.approach}
+              </p>
+            </div>
+          )}
 
           {/* Metrics */}
           {project.metrics && project.metrics.length > 0 && (

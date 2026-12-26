@@ -1,19 +1,171 @@
 <!doctype html>
-<html lang="es" class="scroll-smooth dark" data-theme="dark">
+<html lang="es-PE" class="scroll-smooth dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jose Luis Guzman | Portafolio Web - RuisuTech</title>
-    <meta name="description" content="Portafolio web de Jose Luis Guzman (@RuisuTech). Desarrollador de Software Web, Mobile & AI." />
+    <title>Jose Luis Guzman | Desarrollador Web, Mobile & AI — RuisuTech</title>
+    <meta
+      name="description"
+      content="Portafolio de Jose Luis Guzman (@RuisuTech), desarrollador de software Web, Mobile & AI. Casos de estudio: Fimaza (Expo, Supabase), NextWAIFU (Google Gemini) y ConverSAfe (chat con IA en tiempo real)."
+    />
+    <meta name="author" content="Jose Luis Guzman — RuisuTech" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://portfolio.ruisu.tech/" />
     <meta name="theme-color" content="#05060d" />
     <meta name="color-scheme" content="dark light" />
-    <meta property="og:title" content="Jose Luis Guzman | Portafolio Web - RuisuTech" />
-    <meta property="og:description" content="Portafolio web de Jose Luis Guzman (@RuisuTech). Desarrollador de Software Web, Mobile & AI." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jose Luis Guzman — RuisuTech" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:url" content="https://portfolio.ruisu.tech/" />
+    <meta property="og:title" content="Jose Luis Guzman | Desarrollador Web, Mobile & AI" />
+    <meta
+      property="og:description"
+      content="Desarrollador web, mobile e IA. Casos de estudio: Fimaza (Expo + Supabase), NextWAIFU (Google Gemini) y ConverSAfe (chat en tiempo real con IA)."
+    />
+    <meta property="og:image" content="https://portfolio.ruisu.tech/og-image.png" />
+    <meta property="og:image:secure_url" content="https://portfolio.ruisu.tech/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Jose Luis Guzman — Desarrollador Web, Mobile & AI. portfolio.ruisu.tech"
+    />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300..600&display=swap" rel="stylesheet">
+    <meta name="twitter:title" content="Jose Luis Guzman | Desarrollador Web, Mobile & AI" />
+    <meta
+      name="twitter:description"
+      content="Portafolio de Jose Luis Guzman (@RuisuTech): Fimaza, NextWAIFU y ConverSAfe. Desarrollo Web, Mobile & AI."
+    />
+    <meta name="twitter:image" content="https://portfolio.ruisu.tech/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Jose Luis Guzman — Desarrollador Web, Mobile & AI"
+    />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://portfolio.ruisu.tech/#website",
+            "url": "https://portfolio.ruisu.tech/",
+            "name": "Jose Luis Guzman — Portafolio",
+            "inLanguage": "es-PE",
+            "publisher": { "@id": "https://portfolio.ruisu.tech/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://portfolio.ruisu.tech/#webpage",
+            "url": "https://portfolio.ruisu.tech/",
+            "name": "Jose Luis Guzman | Desarrollador Web, Mobile & AI",
+            "description": "Portafolio de Jose Luis Guzman (@RuisuTech), desarrollador de software Web, Mobile & AI.",
+            "isPartOf": { "@id": "https://portfolio.ruisu.tech/#website" },
+            "about": { "@id": "https://portfolio.ruisu.tech/#person" },
+            "inLanguage": "es-PE"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://portfolio.ruisu.tech/#person",
+            "name": "Jose Luis Guzman",
+            "alternateName": "RuisuTech",
+            "jobTitle": "Desarrollador de Software Web, Mobile & AI",
+            "url": "https://portfolio.ruisu.tech/",
+            "image": "https://avatars.githubusercontent.com/u/138331809?v=4",
+            "email": "mailto:jl.osorio.guzman@gmail.com",
+            "address": { "@type": "PostalAddress", "addressCountry": "PE" },
+            "knowsAbout": [
+              "Desarrollo Web",
+              "React",
+              "TypeScript",
+              "React Native",
+              "Expo",
+              "Supabase",
+              "Google Gemini",
+              "Node.js",
+              "FastAPI",
+              "Docker"
+            ],
+            "sameAs": [
+              "https://github.com/RuisuTech",
+              "https://www.linkedin.com/in/ruisutech",
+              "https://ruisu.tech"
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://portfolio.ruisu.tech/#casos-de-estudio",
+            "name": "Casos de estudio",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "Fimaza",
+                  "description": "Sistema multiplataforma de inventario, ventas, compras y almacén para negocios de calzado con Expo, React Native, Supabase y Playwright.",
+                  "url": "https://fimaza.ruisu.tech",
+                  "codeRepository": "https://github.com/RuisuTech/Fimaza",
+                  "author": { "@id": "https://portfolio.ruisu.tech/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "NextWAIFU",
+                  "description": "Compañera virtual con Google Gemini, TypeScript y avatar reactivo a emociones en React Native.",
+                  "url": "https://nextwaifu.vercel.app",
+                  "codeRepository": "https://github.com/RuisuTech/NextWAIFU",
+                  "author": { "@id": "https://portfolio.ruisu.tech/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "ConverSAfe",
+                  "description": "Plataforma colaborativa de salas de chat en tiempo real con análisis de conversaciones por IA usando Socket.IO, Express, MongoDB y FastAPI + Gemini.",
+                  "codeRepository": "https://github.com/conversafe/ConverSAfe-AI-Powered",
+                  "author": { "@id": "https://portfolio.ruisu.tech/#person" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flash before hydration -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('portfolio-theme');
+          if (theme === 'light') {
+            var root = document.documentElement;
+            root.classList.remove('dark');
+            root.classList.add('light');
+            root.setAttribute('data-theme', 'light');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300..600&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="bg-[var(--rk-bg)] text-[var(--rk-text)] antialiased font-sans">
     <div id="root"></div>
