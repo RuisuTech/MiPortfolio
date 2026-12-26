@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Code2, Globe, Check } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, Globe, Check } from 'lucide-react';
 import { profileInfo } from '../data/portfolioData';
+
+const SparkMark: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10Z"
+    />
+  </svg>
+);
 
 export const Footer: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -16,99 +25,118 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer id="main-footer" className="bg-[var(--rk-bg)] border-t border-[var(--rk-border)] backdrop-blur-xl py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-[var(--rk-border)]">
-          {/* Logo & Name */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[var(--rk-cyan)]/10 border border-[var(--rk-cyan)]/30 text-[var(--rk-cyan)] flex items-center justify-center font-mono font-bold text-lg shadow-[0_0_15px_rgba(34,211,238,0.25)]">
-              <Code2 className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-bold text-base text-[var(--rk-text)] block">
-                {profileInfo.name}
-              </span>
-              <span className="text-xs text-[var(--rk-cyan)] font-mono">
-                {profileInfo.role}
-              </span>
-            </div>
-          </div>
+    <footer
+      id="main-footer"
+      className="relative mt-16 border-t border-[var(--rk-border)] bg-[var(--rk-bg)]/55 py-12 backdrop-blur-xl"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {/* Top Row */}
+        <div className="flex flex-col items-center justify-between gap-6 border-b border-[var(--rk-border)] pb-9 md:flex-row">
+          <a
+            href="#inicio"
+            className="flex items-center gap-2.5 text-[var(--rk-text)]"
+          >
+            <SparkMark className="h-4 w-4 text-[var(--rk-cyan)]" />
+            <span className="font-serif text-2xl leading-none italic">
+              Ruisu<span className="text-[var(--rk-blue)] not-italic">.</span>
+            </span>
+            <span className="rk-eyebrow hidden pl-2 text-[var(--rk-text-faint)] sm:inline">
+              RuisuTech
+            </span>
+          </a>
 
-          {/* Quick Footer Links */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-medium text-[var(--rk-text-muted)]">
-            <a href="#inicio" className="hover:text-[var(--rk-cyan)] transition-colors">
-              Inicio
-            </a>
-            <a href="#proyectos" className="hover:text-[var(--rk-cyan)] transition-colors">
-              Proyectos
-            </a>
-            <a href="#tecnologias" className="hover:text-[var(--rk-cyan)] transition-colors">
-              Tecnologías
-            </a>
-            <a href="#perfil" className="hover:text-[var(--rk-cyan)] transition-colors">
-              Perfil
-            </a>
-            <a href="#contacto" className="hover:text-[var(--rk-cyan)] transition-colors">
-              Contacto
-            </a>
-          </div>
+          <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {[
+              { label: 'Inicio', href: '#inicio' },
+              { label: 'Proyectos', href: '#proyectos' },
+              { label: 'Tecnologías', href: '#tecnologias' },
+              { label: 'Perfil', href: '#perfil' },
+              { label: 'Contacto', href: '#contacto' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--rk-text-muted)] transition-colors hover:text-[var(--rk-sky)]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
-          {/* Back to top button */}
           <button
             id="footer-back-to-top"
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--rk-border)] bg-[var(--rk-bg-card)] text-xs font-bold uppercase tracking-wider text-[var(--rk-text-muted)] hover:text-[var(--rk-text)] hover:border-[var(--rk-cyan)]/30 transition-all cursor-pointer"
+            className="rk-btn py-2.5 cursor-pointer"
             aria-label="Volver al inicio de la página"
           >
             <span>Volver arriba</span>
-            <ArrowUp className="w-3.5 h-3.5 text-[var(--rk-cyan)]" />
+            <ArrowUp className="h-3.5 w-3.5 text-[var(--rk-cyan)]" />
           </button>
         </div>
 
-        {/* Bottom Social & Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--rk-text-muted)]">
-          <p className="flex items-center gap-1">
-            <span>© {new Date().getFullYear()} {profileInfo.name}. Todos los derechos reservados.</span>
+        {/* Closing Ornament */}
+        <div className="py-11 text-center">
+          <div className="mb-4 flex items-center justify-center gap-4 text-[var(--rk-cyan)]" aria-hidden="true">
+            <span className="h-px w-16 bg-gradient-to-r from-transparent to-[var(--rk-border-strong)]" />
+            <span className="text-xs">✦</span>
+            <span className="h-px w-16 bg-gradient-to-l from-transparent to-[var(--rk-border-strong)]" />
+          </div>
+          <p className="font-serif text-[clamp(1.7rem,3.6vw,2.2rem)] font-medium italic leading-tight text-[var(--rk-text)]">
+            La luz queda encendida.
+          </p>
+          <div className="mt-6">
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 border-y border-dashed border-[var(--rk-border-strong)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--rk-text-muted)]">
+              <span aria-hidden="true" className="text-[var(--rk-cyan)]">✦</span>
+              Disponible · Pasa, siéntate
+              <span aria-hidden="true" className="text-[var(--rk-cyan)]">✦</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-[var(--rk-border)] pt-7 sm:flex-row">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--rk-text-faint)]">
+            © {new Date().getFullYear()} {profileInfo.name} · RuisuTech
           </p>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
             <a
               href={profileInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--rk-text-muted)] hover:text-[var(--rk-cyan)] transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-transparent text-[var(--rk-text-muted)] transition-colors hover:border-[var(--rk-border)] hover:text-[var(--rk-cyan)]"
               title="GitHub Repositories"
             >
-              <Github className="w-4 h-4" />
+              <Github className="h-3.5 w-3.5" />
             </a>
             <a
               href={profileInfo.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--rk-text-muted)] hover:text-[var(--rk-blue)] transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-transparent text-[var(--rk-text-muted)] transition-colors hover:border-[var(--rk-border)] hover:text-[var(--rk-cyan)]"
               title="LinkedIn (www.linkedin.com/in/ruisutech)"
             >
-              <Linkedin className="w-4 h-4" />
+              <Linkedin className="h-3.5 w-3.5" />
             </a>
             {profileInfo.websiteUrl && (
               <a
                 href={profileInfo.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--rk-text-muted)] hover:text-[var(--rk-cyan)] transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-transparent text-[var(--rk-text-muted)] transition-colors hover:border-[var(--rk-border)] hover:text-[var(--rk-cyan)]"
                 title="Sitio Web (www.ruisu.tech)"
               >
-                <Globe className="w-4 h-4" />
+                <Globe className="h-3.5 w-3.5" />
               </a>
             )}
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="text-[var(--rk-text-muted)] hover:text-[var(--rk-cyan)] transition-colors cursor-pointer"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-transparent text-[var(--rk-text-muted)] transition-colors hover:border-[var(--rk-border)] hover:text-[var(--rk-cyan)]"
               title={copiedEmail ? "¡Correo copiado!" : `Copiar correo: ${profileInfo.email}`}
             >
-              {copiedEmail ? <Check className="w-4 h-4 text-[var(--rk-cyan)]" /> : <Mail className="w-4 h-4" />}
+              {copiedEmail ? <Check className="h-3.5 w-3.5 text-[var(--rk-cyan)]" /> : <Mail className="h-3.5 w-3.5" />}
             </button>
           </div>
         </div>

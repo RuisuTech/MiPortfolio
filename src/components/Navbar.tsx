@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Github, Code2, Sparkles, Send } from 'lucide-react';
+import { Menu, X, Github, Sparkles, Send } from 'lucide-react';
 import { DarkModeToggle } from './DarkModeToggle';
 import { profileInfo } from '../data/portfolioData';
 
@@ -8,6 +8,15 @@ interface NavbarProps {
   onToggleTheme: () => void;
   activeSection: string;
 }
+
+const SparkMark: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10Z"
+    />
+  </svg>
+);
 
 export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSection }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,15 +49,15 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSec
   return (
     <header
       id="main-navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out border-b-0 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out ${
         isScrolled
-          ? 'bg-[var(--rk-bg)]/80 backdrop-blur-2xl py-3 shadow-[0_8px_32px_rgba(0,0,0,0.18)]'
-          : 'bg-transparent py-5'
+          ? 'border-b border-[var(--rk-border)] bg-[var(--rk-bg)]/75 py-3 backdrop-blur-2xl'
+          : 'border-b border-transparent bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand / Logo */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="flex items-center justify-between gap-4">
+          {/* Brand */}
           <a
             id="brand-logo-link"
             href="#inicio"
@@ -56,26 +65,21 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSec
               e.preventDefault();
               handleNavClick('#inicio');
             }}
-            className="flex items-center gap-3 group text-[var(--rk-text)] transition-transform duration-300 ease-out hover:-translate-y-0.5"
+            className="group flex items-center gap-2.5 text-[var(--rk-text)]"
           >
-            <div className="w-9 h-9 bg-gradient-to-tr from-[var(--rk-cyan)] to-[var(--rk-blue)] rounded-xl flex items-center justify-center font-bold text-[#0a0f1a] text-sm shadow-[0_0_15px_rgba(34,211,238,0.35)] group-hover:scale-105 transition-transform duration-300">
-              <Code2 className="w-5 h-5 text-[#0a0f1a]" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-base tracking-tight text-[var(--rk-text)] group-hover:text-[var(--rk-cyan)] transition-colors duration-300">
-                RUISU<span className="rk-gradient-text font-black">TECH</span>
-              </span>
-              <span className="text-[10px] text-[var(--rk-text-muted)] font-mono uppercase tracking-widest flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--rk-cyan)] animate-pulse" />
-                Desarrollo de Software
-              </span>
-            </div>
+            <SparkMark className="h-4 w-4 text-[var(--rk-cyan)] drop-shadow-[0_0_8px_var(--rk-glow)] transition-transform duration-500 group-hover:rotate-45" />
+            <span className="font-serif text-2xl leading-none italic">
+              Ruisu<span className="text-[var(--rk-blue)] not-italic">.</span>
+            </span>
+            <span className="rk-eyebrow hidden pl-2 text-[var(--rk-text-faint)] sm:inline">
+              RuisuTech
+            </span>
           </a>
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop Navigation */}
           <nav
             id="desktop-nav"
-            className="hidden md:flex items-center gap-1.5 bg-[var(--rk-bg-card)]/65 border border-[var(--rk-cyan)]/15 p-1.5 rounded-2xl backdrop-blur-2xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] transition-all duration-300"
+            className="hidden items-center gap-0.5 rounded-full border border-[var(--rk-border)] bg-[var(--rk-bg-card)]/70 p-1 backdrop-blur-xl md:flex"
           >
             {navItems.map((item) => {
               const isActive = activeSection === item.href.replace('#', '');
@@ -88,10 +92,10 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSec
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className={`relative px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition-all duration-300 ease-out select-none ${
+                  className={`rounded-full border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-all duration-300 ${
                     isActive
-                      ? 'bg-[var(--rk-cyan)]/15 border-[var(--rk-cyan)]/35 text-[var(--rk-cyan)] font-semibold shadow-[0_0_14px_rgba(34,211,238,0.22)]'
-                      : 'border-transparent text-[var(--rk-text-muted)] hover:text-[var(--rk-text)] hover:bg-[var(--rk-cyan)]/10 hover:border-[var(--rk-cyan)]/25 hover:shadow-[0_0_12px_rgba(34,211,238,0.12)] hover:-translate-y-0.5 active:translate-y-0'
+                      ? 'border-[var(--rk-border-strong)] bg-[var(--rk-blue)]/15 text-[var(--rk-sky)] shadow-[0_0_24px_-12px_var(--rk-glow)]'
+                      : 'border-transparent text-[var(--rk-text-muted)] hover:bg-[var(--rk-blue)]/10 hover:text-[var(--rk-text)]'
                   }`}
                 >
                   {item.label}
@@ -100,21 +104,21 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSec
             })}
           </nav>
 
-          {/* Right Action Icons & Buttons */}
-          <div className="hidden sm:flex items-center gap-3">
-            <DarkModeToggle isDark={isDark} onToggle={onToggleTheme} />
-
+          {/* Right Actions */}
+          <div className="hidden items-center gap-2 md:flex">
             <a
               id="nav-github-link"
               href={profileInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               title="Repositorios en GitHub"
-              className="p-2.5 rounded-xl border border-[var(--rk-cyan)]/15 bg-[var(--rk-bg-card)]/70 text-[var(--rk-text-muted)] hover:text-[var(--rk-cyan)] hover:border-[var(--rk-cyan)]/35 hover:bg-[var(--rk-cyan)]/10 hover:shadow-[0_0_12px_rgba(34,211,238,0.15)] hover:-translate-y-0.5 transition-all duration-300 ease-out"
               aria-label="GitHub Profile"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--rk-border)] bg-[var(--rk-bg-card)]/70 text-[var(--rk-text-muted)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--rk-border-strong)] hover:text-[var(--rk-cyan)]"
             >
-              <Github className="w-4 h-4" />
+              <Github className="h-4 w-4" />
             </a>
+
+            <DarkModeToggle isDark={isDark} onToggle={onToggleTheme} />
 
             <a
               id="nav-contact-cta"
@@ -123,42 +127,42 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSec
                 e.preventDefault();
                 handleNavClick('#contacto');
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--rk-cyan)]/10 border border-[var(--rk-cyan)]/25 rounded-full text-xs font-bold text-[var(--rk-cyan)] uppercase tracking-widest hover:bg-[var(--rk-cyan)]/20 hover:border-[var(--rk-cyan)]/45 hover:shadow-[0_0_16px_rgba(34,211,238,0.25)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 ease-out cursor-pointer"
+              className="rk-btn rk-btn-primary px-4 py-2.5 text-[10px]"
             >
-              <Send className="w-3.5 h-3.5" />
+              <Send className="h-3.5 w-3.5" />
               <span>Contacto</span>
             </a>
           </div>
 
-          {/* Mobile menu trigger */}
+          {/* Mobile Controls */}
           <div className="flex items-center gap-2 md:hidden">
             <DarkModeToggle isDark={isDark} onToggle={onToggleTheme} />
             <button
               id="mobile-menu-button"
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl border border-[var(--rk-cyan)]/15 bg-[var(--rk-bg-card)]/70 text-[var(--rk-text)] hover:text-[var(--rk-cyan)] hover:border-[var(--rk-cyan)]/35 hover:bg-[var(--rk-cyan)]/10 transition-all duration-300 ease-out"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--rk-border)] bg-[var(--rk-bg-card)]/70 text-[var(--rk-text)] backdrop-blur-xl transition-colors hover:border-[var(--rk-border-strong)] hover:text-[var(--rk-cyan)]"
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div
           id="mobile-drawer-overlay"
-          className="fixed inset-0 top-[65px] bg-[var(--rk-bg)]/80 backdrop-blur-xl z-40 md:hidden animate-fade-in"
+          className="fixed inset-0 top-[65px] z-40 bg-[var(--rk-bg)]/85 backdrop-blur-xl animate-fade-in md:hidden"
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
             id="mobile-drawer-content"
-            className="bg-[var(--rk-bg-card)] border-b border-[var(--rk-cyan)]/20 p-6 space-y-4 shadow-2xl"
+            className="mx-4 mt-2 rounded-2xl border border-[var(--rk-border)] bg-[var(--rk-bg-elevated)]/95 p-5 shadow-2xl backdrop-blur-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <nav className="flex flex-col space-y-1">
+            <nav className="flex flex-col">
               {navItems.map((item) => {
                 const isActive = activeSection === item.href.replace('#', '');
                 return (
@@ -170,29 +174,27 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSec
                       e.preventDefault();
                       handleNavClick(item.href);
                     }}
-                    className={`px-4 py-3 rounded-xl text-sm font-medium flex items-center justify-between border transition-all duration-300 ease-out ${
-                      isActive
-                        ? 'bg-[var(--rk-cyan)]/15 border-[var(--rk-cyan)]/35 text-[var(--rk-cyan)] font-semibold shadow-[0_0_12px_rgba(34,211,238,0.2)]'
-                        : 'border-transparent text-[var(--rk-text-muted)] hover:bg-[var(--rk-cyan)]/10 hover:border-[var(--rk-cyan)]/25 hover:text-[var(--rk-cyan)]'
+                    className={`flex items-center justify-between border-b border-[var(--rk-border)] px-1 py-3.5 font-mono text-xs uppercase tracking-[0.2em] transition-colors last:border-b-0 ${
+                      isActive ? 'text-[var(--rk-sky)]' : 'text-[var(--rk-text-muted)] hover:text-[var(--rk-text)]'
                     }`}
                   >
                     <span>{item.label}</span>
-                    {isActive && <Sparkles className="w-4 h-4 text-[var(--rk-cyan)]" />}
+                    {isActive && <Sparkles className="h-3.5 w-3.5 text-[var(--rk-cyan)]" />}
                   </a>
                 );
               })}
             </nav>
 
-            <div className="pt-4 border-t border-[var(--rk-border)] flex flex-col gap-2.5">
+            <div className="mt-5 flex flex-col gap-2.5">
               <a
                 id="mobile-github-repo-link"
                 href={profileInfo.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-[var(--rk-cyan)]/20 bg-[var(--rk-cyan)]/5 text-[var(--rk-text)] font-medium text-xs uppercase tracking-wider hover:border-[var(--rk-cyan)]/40 hover:bg-[var(--rk-cyan)]/15 transition-all duration-300"
+                className="rk-btn w-full"
               >
-                <Github className="w-4 h-4 text-[var(--rk-cyan)]" />
-                <span>Explorar GitHub Repositories</span>
+                <Github className="h-4 w-4" />
+                <span>Explorar GitHub</span>
               </a>
 
               <a
@@ -202,9 +204,9 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, activeSec
                   e.preventDefault();
                   handleNavClick('#contacto');
                 }}
-                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[var(--rk-cyan)] to-[var(--rk-blue)] text-[#0a0f1a] font-bold text-xs uppercase tracking-widest shadow-[0_0_15px_rgba(34,211,238,0.3)] hover:brightness-110 transition-all duration-300"
+                className="rk-btn rk-btn-primary w-full"
               >
-                <Send className="w-4 h-4" />
+                <Send className="h-4 w-4" />
                 <span>Escríbeme un mensaje</span>
               </a>
             </div>

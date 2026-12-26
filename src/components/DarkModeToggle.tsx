@@ -15,12 +15,12 @@ export const DarkModeToggle: React.FC<DarkModeToggleProps> = ({ isDark, onToggle
       type="button"
       aria-label={isDark ? 'Activar modo claro' : 'Activar modo oscuro'}
       title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-      className={`relative p-2 rounded-xl border border-[var(--rk-border)] bg-[var(--rk-bg-card)] text-[var(--rk-cyan)] hover:border-[var(--rk-border-accent)] hover:shadow-[0_0_15px_rgba(34,211,238,0.2)] transition-all duration-200 cursor-pointer flex items-center justify-center ${className}`}
+      className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-[var(--rk-border)] bg-[var(--rk-bg-card)]/70 text-[var(--rk-cyan)] backdrop-blur-xl transition-all duration-300 hover:border-[var(--rk-border-strong)] hover:bg-[var(--rk-blue)]/10 cursor-pointer ${className}`}
     >
       {isDark ? (
-        <Sun className="w-4 h-4 transition-transform duration-300 rotate-0 hover:rotate-90 text-[var(--rk-cyan)]" />
+        <Sun className="h-4 w-4 rotate-0 transition-transform duration-500 hover:rotate-90" />
       ) : (
-        <Moon className="w-4 h-4 transition-transform duration-300 -rotate-12 hover:rotate-0 text-[var(--rk-blue)]" />
+        <Moon className="h-4 w-4 -rotate-12 transition-transform duration-500 hover:rotate-0" />
       )}
     </button>
   );

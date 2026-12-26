@@ -8,21 +8,20 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  // Theme state: default to dark for Immersive UI experience
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('portfolio-theme');
       if (savedTheme) {
         return savedTheme === 'dark';
       }
-      return true; // Default to dark for Immersive UI
+      return true;
     }
     return true;
   });
 
   const [activeSection, setActiveSection] = useState<string>('inicio');
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
-  // Synchronize HTML element class 'dark' and data-theme attribute
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
@@ -38,7 +37,6 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Track active section on scroll
   useEffect(() => {
     const sectionIds = ['inicio', 'proyectos', 'tecnologias', 'perfil', 'contacto'];
     const handleScroll = () => {
@@ -54,8 +52,13 @@ export default function App() {
           }
         }
       }
+
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 0);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -65,24 +68,28 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--rk-bg)] text-[var(--rk-text)] selection:bg-[var(--rk-cyan)]/25 selection:text-[var(--rk-cyan)] relative overflow-x-hidden font-sans transition-colors duration-300">
-      {/* RuisuKit Océano ambient glows & grid */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[var(--rk-cyan)]/10 blur-[140px] rounded-full" />
-        <div className="absolute top-[40%] right-10 w-[600px] h-[600px] bg-[var(--rk-blue)]/10 blur-[160px] rounded-full" />
-        <div className="absolute bottom-20 left-10 w-[450px] h-[450px] bg-[var(--rk-indigo)]/10 blur-[150px] rounded-full" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-60" />
+    <div className="relative min-h-screen overflow-x-hidden bg-[var(--rk-bg)] font-sans text-[var(--rk-text)] transition-colors duration-300 selection:bg-[var(--rk-blue)]/30 selection:text-white">
+      {/* Luz ambiental, viñeta y grano */}
+      <div className="room" aria-hidden="true">
+        <div className="room__glow-top" />
+        <div className="room__glow-low" />
+        <div className="room__glow-side" />
+        <div className="room__vignette" />
+        <div className="room__grain" />
+      </div>
+
+      {/* Progreso de lectura */}
+      <div className="rk-progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${scrollProgress})` }} />
       </div>
 
       <div className="relative z-10">
-        {/* Navigation Bar */}
         <Navbar
           isDark={isDark}
           onToggleTheme={toggleTheme}
           activeSection={activeSection}
         />
 
-        {/* Main Content Sections */}
         <main id="main-content">
           <Hero />
           <ProjectsSection />
@@ -91,7 +98,6 @@ export default function App() {
           <ContactSection />
         </main>
 
-        {/* Footer */}
         <Footer />
       </div>
     </div>

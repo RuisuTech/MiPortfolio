@@ -18,14 +18,14 @@ export const SkillsSection: React.FC = () => {
   ];
 
   const categoryIcons: Record<string, React.ReactNode> = {
-    'Todas': <Sparkles className="w-4 h-4 text-cyan-400" />,
-    'Frontend': <Code2 className="w-4 h-4 text-cyan-400" />,
-    'Backend': <Cpu className="w-4 h-4 text-blue-400" />,
-    'Mobile': <Smartphone className="w-4 h-4 text-emerald-400" />,
-    'Bases de datos': <Database className="w-4 h-4 text-purple-400" />,
-    'DevOps': <Cloud className="w-4 h-4 text-sky-400" />,
-    'AI & Automation': <Sparkles className="w-4 h-4 text-violet-400" />,
-    'Tools': <Wrench className="w-4 h-4 text-pink-400" />
+    'Todas': <Sparkles className="h-4 w-4" />,
+    'Frontend': <Code2 className="h-4 w-4" />,
+    'Backend': <Cpu className="h-4 w-4" />,
+    'Mobile': <Smartphone className="h-4 w-4" />,
+    'Bases de datos': <Database className="h-4 w-4" />,
+    'DevOps': <Cloud className="h-4 w-4" />,
+    'AI & Automation': <Sparkles className="h-4 w-4" />,
+    'Tools': <Wrench className="h-4 w-4" />
   };
 
   const filteredSkills = useMemo(() => {
@@ -40,79 +40,86 @@ export const SkillsSection: React.FC = () => {
   }, [activeCategory, skillSearch]);
 
   return (
-    <section id="tecnologias" className="py-20 md:py-28 relative scroll-mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="tecnologias" className="relative scroll-mt-20 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--rk-cyan)]/10 border border-[var(--rk-cyan)]/20 text-[var(--rk-cyan)] text-xs font-bold uppercase tracking-[0.2em] mb-3 shadow-[0_0_12px_rgba(34,211,238,0.2)]">
-            <Cpu className="w-3.5 h-3.5 text-[var(--rk-cyan)]" />
-            <span>Stack Tecnológico</span>
+        <div className="mb-8 max-w-2xl">
+          <div className="mb-4 flex items-center gap-3.5">
+            <span className="rk-eyebrow text-[var(--rk-cyan)]">02</span>
+            <span className="rk-eyebrow">Stack</span>
+            <span className="rk-rule" aria-hidden="true" />
+            <span className="rk-eyebrow hidden text-[var(--rk-text-faint)] sm:inline">
+              {filteredSkills.length} / {skillsData.length}
+            </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--rk-text)]">
-            Tecnologías
+          <h2 className="rk-display text-[clamp(2.1rem,5vw,3.1rem)] text-[var(--rk-text)]">
+            Tecnologías <em>y herramientas</em>.
           </h2>
-          <p className="mt-4 text-[var(--rk-text-muted)] text-sm sm:text-base leading-relaxed">
+          <p className="mt-3 font-serif text-lg font-medium italic leading-relaxed text-[var(--rk-text-muted)] sm:text-xl">
             Lenguajes, frameworks, bases de datos y herramientas listadas en el perfil técnico.
           </p>
         </div>
 
         {/* Filter Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+        <div className="mb-9 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             id="skill-category-filters"
-            className="flex items-center gap-1.5 p-1.5 bg-[var(--rk-bg-card)] rounded-2xl border border-[var(--rk-border)] backdrop-blur-xl overflow-x-auto max-w-full"
+            className="flex max-w-full items-center gap-0.5 self-start overflow-x-auto rounded-full border border-[var(--rk-border)] bg-[var(--rk-bg-card)]/70 p-1 backdrop-blur-xl lg:self-auto"
           >
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                  activeCategory === cat
-                    ? 'bg-[var(--rk-cyan)]/15 border border-[var(--rk-cyan)]/30 text-[var(--rk-cyan)] font-bold shadow-[0_0_12px_rgba(34,211,238,0.25)]'
-                    : 'text-[var(--rk-text-muted)] hover:text-[var(--rk-text)] hover:bg-white/5'
-                }`}
+                className={`rk-tab ${activeCategory === cat ? 'is-active' : ''}`}
               >
-                {categoryIcons[cat]}
-                <span>{cat}</span>
+                {cat}
               </button>
             ))}
           </div>
 
-          <div className="relative w-full md:w-64">
-            <Search className="w-4 h-4 text-[var(--rk-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="relative w-full lg:w-64">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--rk-text-muted)]" />
             <input
               id="search-skills-input"
               type="text"
               placeholder="Buscar tecnología..."
               value={skillSearch}
               onChange={(e) => setSkillSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl bg-[var(--rk-bg-card)] border border-[var(--rk-border)] text-[var(--rk-text)] placeholder-[var(--rk-text-muted)] focus:outline-none focus:border-[var(--rk-cyan)]/50 focus:ring-1 focus:ring-[var(--rk-cyan)]/50"
+              className="rk-field py-2.5 pl-10 text-xs"
             />
           </div>
         </div>
 
-        {/* Skills Grid - Clean Technologies with Name and Category */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
-          {filteredSkills.map((skill) => (
-            <div
-              key={skill.name}
-              id={`skill-item-${skill.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
-              className="p-4 rounded-2xl bg-[var(--rk-bg-card)] border border-[var(--rk-border)] hover:border-[var(--rk-border-accent)] hover:bg-[var(--rk-bg-card)] hover:shadow-[0_0_20px_rgba(34,211,238,0.15)] transition-all duration-200 backdrop-blur-xl flex items-center gap-3.5 group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[var(--rk-bg)] border border-[var(--rk-border)] flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-[var(--rk-cyan)]/30 transition-transform">
-                {categoryIcons[skill.category] || <Code2 className="w-5 h-5 text-[var(--rk-cyan)]" />}
+        {/* Skills Grid */}
+        {filteredSkills.length === 0 ? (
+          <div className="glass-panel rounded-2xl border-dashed py-14 text-center">
+            <p className="font-serif text-lg italic text-[var(--rk-text-muted)]">
+              No hay tecnologías que coincidan con la búsqueda.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {filteredSkills.map((skill) => (
+              <div
+                key={skill.name}
+                id={`skill-item-${skill.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                className="glass-panel group flex items-center gap-3.5 rounded-2xl p-4"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--rk-border)] bg-[var(--rk-blue)]/10 text-[var(--rk-cyan)] transition-all duration-500 group-hover:border-[var(--rk-border-strong)] group-hover:shadow-[0_0_24px_-8px_var(--rk-glow)]">
+                  {categoryIcons[skill.category] || <Code2 className="h-4 w-4" />}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="truncate text-sm font-semibold text-[var(--rk-text)] transition-colors group-hover:text-[var(--rk-sky)]">
+                    {skill.name}
+                  </h3>
+                  <span className="rk-eyebrow block truncate text-[9px] text-[var(--rk-text-faint)]">
+                    {skill.category}
+                  </span>
+                </div>
               </div>
-              <div className="overflow-hidden">
-                <h3 className="text-sm font-bold text-[var(--rk-text)] group-hover:text-[var(--rk-cyan)] transition-colors truncate">
-                  {skill.name}
-                </h3>
-                <span className="text-[11px] text-[var(--rk-text-muted)] font-mono block truncate">
-                  {skill.category}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
