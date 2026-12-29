@@ -22,7 +22,7 @@ export const profileInfo: ProfileInfo = {
   cvDownloadUrl: "/CV_Jose_Luis_Guzman.pdf",
   stats: {
     yearsExperience: 2,
-    projectsCompleted: 16,
+    projectsCompleted: 17,
     openSourceContributions: 21,
     codeReviews: 13,
   }
@@ -73,12 +73,12 @@ export const projectsData: Project[] = [
     id: "nextwaifu-ai-mobile",
     title: "NextWAIFU",
     tagline: "Compañera virtual con IA y avatar reactivo a emociones",
-    description: "Aplicación móvil y web con React Native, Expo y Google Gemini que adapta el avatar según la emoción detectada.",
-    fullDescription: "Aplicación móvil y web construida con React Native (Expo), React 19 y TypeScript que integra la API de Google Gemini para conversar con una compañera virtual empática. El avatar cambia según la emoción detectada en la respuesta, la API key se protege con un proxy serverless y la experiencia se despliega en web y Android.",
+    description: "Aplicación móvil y web con React Native, Expo y Google Gemini que responde con empatía y cambia de expresión según la emoción.",
+    fullDescription: "Aplicación móvil y web construida con React Native (Expo), React 19 y TypeScript que integra la API de Google Gemini para conversar con una compañera virtual empática. El avatar cambia según la emoción detectada (6 emociones), la API key se protege con un proxy serverless en Vercel y la experiencia se despliega en web y Android.",
     category: "AI",
     tags: ["Google Gemini", "React Native", "Expo", "TypeScript", "Vercel Edge", "ElevenLabs"],
-    githubUrl: "https://github.com/RuisuTech/NextWAIFU",
-    demoUrl: "https://nextwaifu.vercel.app",
+    githubUrl: "https://github.com/RuisuTech/WAIFU",
+    demoUrl: "https://waifu.ruisu.tech/",
     caseStudy: true,
     featured: true,
     year: "2026",
@@ -113,8 +113,8 @@ export const projectsData: Project[] = [
     category: "Fullstack",
     tags: ["React", "Vite", "Node.js", "Express", "MongoDB", "Socket.IO", "FastAPI", "Google Gemini", "Docker"],
     githubUrl: "https://github.com/conversafe/ConverSAfe-AI-Powered",
-    caseStudy: true,
-    featured: true,
+    caseStudy: false,
+    featured: false,
     year: "2025",
     stars: 1,
     problem: "En salas de chat concurridas es difícil seguir el contexto y obtener señales útiles de la conversación; se necesitaba una plataforma que uniera mensajería en vivo con análisis asistido por IA.",
@@ -142,31 +142,36 @@ export const projectsData: Project[] = [
 
   // ── 2026 ──────────────────────────────────────────────
   {
-    id: "vetcare-mobile",
-    title: "VetCare",
-    tagline: "Gestión de citas veterinarias con control de estados",
-    description: "Sistema de citas médicas para clínicas veterinarias con prioridades y seguimiento de mascotas.",
-    fullDescription: "Proyecto académico en equipo donde desarrollé el Frontend / UI. Permite organizar citas, registrar clientes y mascotas con control de estados y prioridades médicas.",
+    id: "huella-web",
+    title: "Huella",
+    tagline: "Gestión veterinaria clara: agenda, pacientes y vacunas",
+    description: "Aplicación web y móvil para clínicas veterinarias con agenda, pacientes, dueños, vacunas e historial clínico.",
+    fullDescription: "Huella (antes VetCare) es una aplicación web y móvil para clínicas veterinarias: agenda, pacientes, dueños, vacunas e historial clínico en una interfaz editorial, clara y sin ruido. Incluye modo invitado, cálculo automático del estado de vacunación, consulta de DNI simulada y temas claro y oscuro.",
     category: "Mobile",
-    tags: ["Mobile UI", "TypeScript", "React", "Tailwind CSS", "IDAT"],
-    githubUrl: "https://github.com/RuisuTech/VetCare",
+    tags: ["TypeScript", "React", "Tailwind CSS", "Mobile UI", "IDAT"],
+    githubUrl: "https://github.com/RuisuTech/Huella",
+    demoUrl: "https://huella.ruisu.tech",
+    caseStudy: true,
     featured: true,
     year: "2026",
     stars: 1,
+    problem: "Las clínicas veterinarias necesitaban reunir agenda, pacientes, dueños, vacunas e historial clínico en una sola interfaz clara, sin perder trazabilidad entre mascotas y citas.",
+    approach: "React + TypeScript + Tailwind con agenda filtrable, cálculo automático del estado de vacunación, modo invitado y temas claro/oscuro persistentes; diseño responsive con sidebar en escritorio y navegación inferior en móvil.",
     metrics: [
-      { label: "Rol", value: "Frontend / UI" },
-      { label: "Prioridades", value: "4 Niveles" },
-      { label: "Diseño", value: "Mobile First" }
+      { label: "Módulos", value: "Agenda · Vacunas · Historial" },
+      { label: "Acceso", value: "Modo invitado" },
+      { label: "Diseño", value: "Responsive + temas" }
     ],
     keyFeatures: [
-      "Diseño adaptable pensado para dispositivos móviles y tablets de consultorio",
-      "Organización de citas por prioridad médica (Baja, Media, Alta, Urgente)",
-      "Control del estado de atención de cada cita",
-      "Registro de fichas de clientes y mascotas"
+      "Dashboard con citas del día, pacientes activos y vacunas por atender",
+      "Agenda con búsqueda instantánea y filtros por estado y prioridad",
+      "Pacientes, dueños e historial clínico con búsqueda y fichas editables",
+      "Vacunas con cálculo automático del estado de vacunación",
+      "Modo invitado y temas claro/oscuro con persistencia local"
     ],
     architecture: [
-      "Frontend: React con TypeScript y maquetación en Tailwind CSS",
-      "Estructura: Componentes modulares y separación de vistas"
+      "Frontend: React con TypeScript y Tailwind CSS",
+      "UX: sidebar en escritorio, navegación inferior en móvil y foco visible"
     ],
     image: "/assets/mockups/vetcare-showcase.png"
   },
@@ -203,58 +208,61 @@ export const projectsData: Project[] = [
   // ── 2025 ──────────────────────────────────────────────
   {
     id: "restaurant-john-kong",
-    title: "Restaurant-John-Kong",
-    tagline: "Reservas, carta digital y códigos QR",
-    description: "Sistema de reservas de mesas con autenticación Firebase y generación de QR.",
-    fullDescription: "Proyecto de Desarrollo de Interfaces 2 en IDAT. Incluye carta con filtros, reservas con calendario, autenticación con Firebase y códigos QR para mesas.",
+    title: "Restaurant John Kong",
+    tagline: "Reservas, menú, pedidos y pagos con QR",
+    description: "Sistema de reservas y gestión para restaurante con panel admin, carta, pedidos, pagos simulados y códigos QR.",
+    fullDescription: "Proyecto de Desarrollo de Interfaces 2 en IDAT. Aplicación web con experiencia diferenciada para clientes y administradores: reservas con calendario, menú, pedidos, pagos simulados con Stripe, autenticación con Firebase y lectura de QR para identificar mesas.",
     category: "Fullstack",
-    tags: ["React 19", "Vite", "Tailwind CSS", "Firebase Auth", "Serverless", "QR", "IDAT"],
+    tags: ["React 19", "Vite 6", "Tailwind CSS", "Firebase Auth", "Stripe", "EmailJS", "QR", "Vercel", "IDAT"],
     githubUrl: "https://github.com/RuisuTech/Restaurant-John-Kong",
+    demoUrl: "https://johnkong.ruisu.tech",
     featured: true,
     year: "2025",
     stars: 1,
     metrics: [
-      { label: "Frontend", value: "React 19 + Vite" },
-      { label: "Auth", value: "Firebase" },
-      { label: "Funcionalidad", value: "Reservas & QR" }
+      { label: "Frontend", value: "React 19 + Vite 6" },
+      { label: "Auth", value: "Firebase Auth" },
+      { label: "Funcionalidad", value: "Reservas · Pedidos · QR" }
     ],
     keyFeatures: [
-      "Catálogo de platos organizado por categorías con filtros rápidos",
-      "Flujo de reservas con calendario interactivo",
-      "Autenticación de usuarios con Firebase Auth",
-      "Generación y lectura de códigos QR para identificación de mesas"
+      "Menú del restaurante con categorías y flujo de pedidos",
+      "Reservas con calendario interactivo y panel de administración",
+      "Autenticación con email y Google mediante Firebase Auth",
+      "Pagos simulados con Stripe, notificaciones por EmailJS y lectura de QR",
+      "API serverless en Vercel y pruebas con Vitest"
     ],
     architecture: [
-      "Frontend: React 19 con React Router y Tailwind CSS en Vite",
-      "Servicios: Firebase Authentication y funciones serverless"
+      "Frontend: React 19, React Router 7 y Tailwind CSS en Vite 6",
+      "Servicios: Firebase Auth, Vercel Serverless Functions, Stripe y EmailJS"
     ],
     image: "/assets/mockups/restaurant-john-kong.png"
   },
   {
-    id: "mipromedio-calc",
-    title: "MiPromedio",
-    tagline: "Calculadora de promedios académicos",
-    description: "Calculadora de calificaciones ponderadas con diseño minimalista.",
-    fullDescription: "Aplicación web ligera creada para facilitar el cálculo de promedios de cursos en IDAT. Permite ingresar calificaciones y porcentajes de ponderación, valida que el total sume 100% y muestra la nota final calculada.",
+    id: "pondera-calc",
+    title: "Pondera",
+    tagline: "Calculadora de promedio ponderado minimalista",
+    description: "Calculadora rápida de promedio ponderado con dos notas, validación y persistencia local.",
+    fullDescription: "Calculadora de promedio ponderado rápida y minimalista, con el sistema visual de kit.ruisu.tech. Ingresa dos notas con su peso porcentual y obtén el resultado al instante, con carga de ejemplo, validación inline, persistencia en localStorage y copia del resultado.",
     category: "Frontend",
-    tags: ["JavaScript", "HTML5", "CSS3", "IDAT", "Vercel"],
-    githubUrl: "https://github.com/RuisuTech/MiPromedio",
+    tags: ["JavaScript", "HTML5", "CSS3", "Kit RuisuTech", "Vercel"],
+    githubUrl: "https://github.com/RuisuTech/Pondera",
+    demoUrl: "https://pondera.ruisu.tech",
     featured: false,
-    year: "2025",
+    year: "2024",
     stars: 1,
     metrics: [
-      { label: "Diseño", value: "Tema Oscuro" },
+      { label: "Diseño", value: "Kit RuisuTech" },
       { label: "Cálculo", value: "Ponderado 100%" },
-      { label: "Despliegue", value: "Vercel" }
+      { label: "Persistencia", value: "localStorage" }
     ],
     keyFeatures: [
-      "Cálculo ponderado de calificaciones con validación de porcentajes",
-      "Diseño adaptable con tema oscuro",
-      "Navegación sencilla para dispositivos móviles",
-      "Código JavaScript limpio sin librerías externas"
+      "Promedio ponderado de dos notas con validación de porcentajes",
+      "Carga de ejemplo y validación con mensajes inline",
+      "Persistencia local y copia del resultado al portapapeles",
+      "Accesible: skip link, aria-live, foco visible y reduced-motion"
     ],
     architecture: [
-      "Frontend: HTML5, CSS3 y JavaScript vanilla"
+      "Frontend: HTML5, CSS3 y JavaScript vanilla sin build"
     ],
     image: "/assets/mockups/mi-promedio.png"
   },
@@ -286,139 +294,184 @@ export const projectsData: Project[] = [
     image: "/assets/mockups/a-veces-codeamos.png"
   },
   {
-    id: "mienlace-social",
-    title: "MiEnlace",
-    tagline: "Perfil de enlaces sociales responsive",
-    description: "Tarjeta de enlaces con diseño mobile-first y efectos de interacción.",
-    fullDescription: "Tarjeta de enlaces sociales con React y TypeScript, siguiendo el diseño de Frontend Mentor. Adaptada a dispositivos móviles.",
+    id: "enlaces-social",
+    title: "Enlaces",
+    tagline: "Cuarto de enlaces con la piel de RuisuTech",
+    description: "Perfil de enlaces sociales con estética editorial nocturna, luz que sigue al cursor y copia de enlace.",
+    fullDescription: "Tarjeta de enlaces personales de Jose Luis Guzman con el sistema visual de kit.ruisu.tech: cuarto oscuro, luz azul que persigue al cursor, superficies de vidrio y tipografía editorial. Nació del desafío Social links profile de Frontend Mentor y evolucionó a una pieza propia del ecosistema.",
     category: "Frontend",
-    tags: ["TypeScript", "React", "Tailwind CSS", "Frontend Mentor"],
-    githubUrl: "https://github.com/RuisuTech/MiEnlace",
+    tags: ["TypeScript", "React", "Tailwind CSS", "Kit RuisuTech", "Frontend Mentor"],
+    githubUrl: "https://github.com/RuisuTech/Enlaces",
+    demoUrl: "https://enlaces.ruisu.tech",
     featured: false,
-    year: "2025",
+    year: "2024",
     stars: 1,
     metrics: [
-      { label: "Diseño", value: "Responsive" },
-      { label: "Enfoque", value: "Mobile-first" }
+      { label: "Diseño", value: "Kit RuisuTech" },
+      { label: "Enfoque", value: "Mobile-first" },
+      { label: "Despliegue", value: "Vercel" }
     ],
     keyFeatures: [
-      "Efectos de interacción suaves en enlaces y botones",
-      "Jerarquía tipográfica clara y buen contraste",
-      "Diseño ligero y de carga rápida"
+      "Cuarto oscuro ambiental con halos, haz de luz, viñeta y grano",
+      "Luz que sigue al cursor y se apaga en táctil o reduced-motion",
+      "Enlaces con índice numérico, subrayado animado y flecha ↗",
+      "Copiar enlace con confirmación en vivo y objetivos táctiles cómodos"
     ],
     architecture: [
-      "Frontend: React y TypeScript con Tailwind CSS"
+      "Frontend: React, TypeScript y Tailwind CSS v4",
+      "Sistema visual: tokens y componentes de kit.ruisu.tech"
     ],
     image: "/assets/mockups/mi-enlace.jpg"
   },
   {
-    id: "miespacio-blog",
-    title: "MiEspacio",
-    tagline: "Blog personal de notas de aprendizaje",
-    description: "Blog para registrar avances y reflexiones sobre desarrollo de software.",
-    fullDescription: "Página web personal creada para registrar notas de estudio, aprendizajes y reflexiones sobre desarrollo de software, con énfasis en la legibilidad tipográfica y la simplicidad visual.",
+    id: "blog-personal",
+    title: "Blog Personal",
+    tagline: "Cuarto oscuro, una luz azul y mucho aire para leer",
+    description: "Blog personal de RuisuTech con historia, artículos y el kit visual del ecosistema.",
+    fullDescription: "Blog personal de RuisuTech: un cuarto oscuro, una luz azul y mucho aire para leer. Incluye presentación, historia como programador autodidacta, artículos personales y una entrada sobre la Beca Generación Digital Perú.",
     category: "Frontend",
-    tags: ["HTML5", "CSS3", "JavaScript", "Blog"],
-    githubUrl: "https://github.com/RuisuTech/MiEspacio",
+    tags: ["HTML5", "CSS3", "Google Fonts", "Kit RuisuTech", "Blog"],
+    githubUrl: "https://github.com/RuisuTech/Blog-Personal",
+    demoUrl: "https://blog.ruisu.tech",
     featured: false,
     year: "2025",
     stars: 1,
     metrics: [
       { label: "Enfoque", value: "Lectura" },
-      { label: "Estructura", value: "Modular" }
+      { label: "Stack", value: "HTML + CSS" },
+      { label: "Diseño", value: "Kit RuisuTech" }
     ],
     keyFeatures: [
-      "Tipografía cuidada para lectura cómoda de artículos",
-      "Estructura de secciones para publicaciones y notas",
-      "Diseño adaptable a teléfonos y computadoras"
+      "Hero con presentación breve y sección Sobre mí",
+      "Artículos personales y entrada sobre la Beca Generación Digital",
+      "Sin frameworks ni build, con Google Fonts y kit visual propio",
+      "Diseño editorial centrado en la legibilidad"
     ],
     architecture: [
-      "Frontend: HTML5 semántico y CSS3 estructurado"
+      "Frontend: HTML5 y CSS3 estáticos sin dependencias"
     ],
     image: "/assets/mockups/miespacio.png"
   },
 
   // ── 2024 ──────────────────────────────────────────────
   {
-    id: "nextcard-interactive",
-    title: "NextCARD",
-    tagline: "Tarjeta interactiva con detección de color",
-    description: "Formulario de tarjeta que extrae el color dominante de una imagen y ajusta el contraste.",
-    fullDescription: "Desafío de Frontend Mentor con funcionalidad extra: detecta el color dominante de una imagen y ajusta el contraste del texto automáticamente.",
+    id: "tarjeta-interactiva",
+    title: "Tarjeta Interactiva",
+    tagline: "Tarjeta personalizable con vista previa en vivo",
+    description: "Herramienta para crear una tarjeta con datos propios, imagen de fondo y color adaptativo.",
+    fullDescription: "Herramienta rápida para crear una vista previa de tarjeta con datos personalizados y una imagen de fondo propia. Todo ocurre en el navegador: sin registros, sin pantallas intermedias y con guardado local. Porta el sistema visual de kit.ruisu.tech.",
     category: "Frontend",
-    tags: ["TypeScript", "React", "Tailwind CSS", "Frontend Mentor"],
-    githubUrl: "https://github.com/RuisuTech/NextCARD",
+    tags: ["React 18", "TypeScript", "Vite", "Tailwind CSS v4", "Frontend Mentor"],
+    githubUrl: "https://github.com/RuisuTech/Tarjeta-Interactiva",
+    demoUrl: "https://tarjeta.ruisu.tech",
     featured: false,
     year: "2024",
     stars: 1,
     metrics: [
-      { label: "Color", value: "Detección Canvas" },
-      { label: "Contraste", value: "Ajuste dinámico" },
-      { label: "Formateo", value: "Tiempo Real" }
+      { label: "Color", value: "Contraste adaptativo" },
+      { label: "Persistencia", value: "localStorage" },
+      { label: "Diseño", value: "Kit RuisuTech" }
     ],
     keyFeatures: [
-      "Carga de imagen y extracción del color representativo en el navegador",
-      "Ajuste automático de color de texto para mantener contraste legible",
-      "Formateo en vivo del número de tarjeta, fecha y código de seguridad",
-      "Validación visual de campos del formulario"
+      "Vista previa en vivo mientras escribes",
+      "Imagen de fondo personalizable con fondo difuminado",
+      "Color de texto adaptativo según la imagen de fondo",
+      "Carga de ejemplo, guardado local y feedback discreto",
+      "Accesible por teclado y respetuoso con reduced-motion"
     ],
     architecture: [
-      "Frontend: React y TypeScript con Tailwind CSS",
-      "Lógica: Cálculo de luminancia y manipulación de canvas"
+      "Frontend: React 18, TypeScript y Tailwind CSS v4 en Vite",
+      "Sistema visual: tokens y componentes de kit.ruisu.tech"
     ],
     image: "/assets/mockups/nextcard-showcase.png"
   },
   {
-    id: "mibuscador-web",
-    title: "MiBuscador",
+    id: "buscador-web",
+    title: "Buscador",
     tagline: "Buscador web con redirección a Google",
-    description: "Interfaz minimalista que ejecuta búsquedas directamente en Google.",
-    fullDescription: "Interfaz limpia en JavaScript vanilla que captura texto y ejecuta la búsqueda directamente en Google.",
+    description: "Interfaz minimalista con fondo y tema personalizables que abre tus consultas en Google.",
+    fullDescription: "Buscador web rápido que abre tus consultas en Google, con fondo personalizable, tema oscuro/claro y la piel del sistema de diseño de RuisuTech. Incluye atajos de teclado, SEO completo y funciona sin dependencias ni build.",
     category: "Frontend",
-    tags: ["HTML5", "CSS3", "JavaScript", "Google Search"],
-    githubUrl: "https://github.com/RuisuTech/MiBuscador",
+    tags: ["HTML5", "CSS3", "JavaScript", "Google Search", "Kit RuisuTech"],
+    githubUrl: "https://github.com/RuisuTech/Buscador",
+    demoUrl: "https://buscador.ruisu.tech",
     featured: false,
     year: "2024",
     stars: 1,
     metrics: [
       { label: "Tecnología", value: "JavaScript Vanilla" },
-      { label: "Dependencias", value: "0 Librerías" }
+      { label: "Dependencias", value: "0 Librerías" },
+      { label: "Diseño", value: "Kit RuisuTech" }
     ],
     keyFeatures: [
-      "Campo de búsqueda con enfoque automático",
-      "Diseño simple y directo",
-      "Compatibilidad con cualquier navegador"
+      "Campo de búsqueda con atajo / y limpieza con Escape",
+      "Tema oscuro/claro y fondo personalizable con localStorage",
+      "Carga de ejemplo y apertura de resultados en pestaña nueva",
+      "SEO con Open Graph, JSON-LD y accesibilidad por teclado"
     ],
     architecture: [
-      "HTML5 semántico, CSS3 y JavaScript vanilla"
+      "HTML5 semántico, CSS3 y JavaScript vanilla sin build"
     ],
     image: "/assets/mockups/mi-buscador.png"
   },
   {
     id: "chaupimonte-experience",
     title: "Chaupimonte",
-    tagline: "Maquetación web semántica y responsiva",
-    description: "Proyecto introductorio de HTML5 y CSS3 con diseño adaptable.",
-    fullDescription: "Primer proyecto de maquetación web en IDAT. Estructura semántica en HTML5 y diseño responsivo con CSS.",
+    tagline: "Café de especialidad de Oxapampa",
+    description: "Sitio web de una sola página para Chaupimonte: historia, productos, galería y ubicación.",
+    fullDescription: "Web estática y responsiva que presenta la marca Chaupimonte, café de especialidad originario de Oxapampa (1,850 m.s.n.m.) con tienda en Miraflores, Lima: historia, productos, tostado artesanal, galería y ubicación con mapa integrado.",
     category: "Frontend",
-    tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "IDAT"],
+    tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "JSON-LD", "IDAT"],
     githubUrl: "https://github.com/RuisuTech/Chaupimonte",
+    demoUrl: "https://chaupimonte.ruisu.tech",
     featured: false,
     year: "2024",
     stars: 1,
     metrics: [
       { label: "Estructura", value: "HTML5 Semántico" },
-      { label: "Diseño", value: "Responsive" }
+      { label: "Diseño", value: "Responsive" },
+      { label: "SEO", value: "JSON-LD + Open Graph" }
     ],
     keyFeatures: [
-      "Maquetación estructurada con CSS Grid y Flexbox",
-      "Estructura semántica para accesibilidad",
-      "Adaptación a distintas resoluciones de pantalla"
+      "Carrusel de productos con autoplay, controles y gestos táctiles",
+      "Menú móvil accesible con cierre por Escape y scroll suave",
+      "Galería de imágenes y animaciones de entrada con IntersectionObserver",
+      "Mapa de Google Maps embebido con horarios y contacto por WhatsApp"
     ],
     architecture: [
-      "Estructura basada en HTML5 estándar y hojas de estilo CSS"
+      "Frontend: HTML5 semántico, CSS3 puro y JavaScript vanilla"
     ],
     image: "/assets/mockups/chaupimonte.png"
+  },
+  {
+    id: "kit-ruisutech",
+    title: "Kit RuisuTech",
+    tagline: "Sistema de diseño universal del ecosistema",
+    description: "Sistema de diseño portado de ruisu.tech: cuarto oscuro, luz azul, rosa y prompt maestro.",
+    fullDescription: "El diseño universal de RuisuTech, portado tal cual de ruisu.tech: cuarto oscuro, luz azul que persigue al cursor y rosa azul. Incluye tokens y componentes CSS, lamp.js, una plantilla viva y PROMPT.md para construir cualquier web del ecosistema.",
+    category: "Frontend",
+    tags: ["Tailwind CSS v4", "CSS", "JavaScript", "HTML", "Kit RuisuTech", "Vercel"],
+    githubUrl: "https://github.com/RuisuTech/Kit",
+    demoUrl: "https://kit.ruisu.tech",
+    featured: true,
+    year: "2026",
+    stars: 0,
+    metrics: [
+      { label: "Tokens", value: "3 hojas CSS" },
+      { label: "Componentes", value: "Clases de ruisu.tech" },
+      { label: "Plantilla", value: "Prompt maestro" }
+    ],
+    keyFeatures: [
+      "Tokens, base y componentes portados 1:1 de ruisu.tech",
+      "Luz que persigue al cursor con lerp 0.055 y reduced-motion",
+      "Guía viva construida con las mismas piezas del sistema",
+      "PROMPT.md reutilizable para construir nuevas webs del ecosistema"
+    ],
+    architecture: [
+      "CSS: Tailwind CSS v4 con tokens night, ink, mist, faint y azure",
+      "Plantilla: HTML estático, lamp.js sin dependencias y despliegue en Vercel"
+    ],
+    image: DEFAULT_PROJECT_IMAGE
   },
   {
     id: "backend-egg-java",
@@ -561,9 +614,10 @@ export const experienceData: Experience[] = [
     summary: "Desarrollo y publicación de proyectos personales y de código abierto en GitHub, aplicando tecnologías modernas de frontend, backend y mobile.",
     achievements: [
       "Desarrollo de Fimaza, sistema multiplataforma de inventario y ventas con Expo, React Native, TypeScript, Supabase y pruebas E2E con Playwright.",
-      "Desarrollo de NextWAIFU, aplicación móvil y web construida con React Native (Expo), TypeScript, Google Gemini, avatar reactivo y voz opcional con ElevenLabs.",
+      "Desarrollo de NextWAIFU (WAIFU), aplicación móvil y web construida con React Native (Expo), TypeScript, Google Gemini, avatar reactivo y voz opcional con ElevenLabs.",
       "Participación en ConverSAfe-AI-Powered, plataforma colaborativa de salas de chat con Socket.IO, Express, MongoDB y análisis de conversaciones con FastAPI + Gemini.",
-      "Implementación de NextCARD, interfaz interactiva con extracción de color dominante y cálculo de contraste para legibilidad."
+      "Implementación de Tarjeta Interactiva, herramienta con vista previa en vivo, imagen de fondo personalizable y contraste adaptativo.",
+      "Creación de Kit RuisuTech, sistema de diseño universal con tokens, componentes y prompt maestro reutilizable."
     ],
     techStack: ["React Native", "Expo", "Google Gemini", "TypeScript", "React", "Supabase", "Socket.IO", "Docker", "Tailwind CSS", "Vercel", "Git"]
   },
@@ -576,11 +630,11 @@ export const experienceData: Experience[] = [
     type: "Remoto",
     summary: "Desarrollo de aplicaciones web, servicios web y sistemas de información en los cursos de la carrera de Desarrollo de Software.",
     achievements: [
-      "Desarrollo del Frontend / UI del sistema VetCare para la gestión de citas veterinarias y registro de pacientes.",
+      "Desarrollo de Huella (antes VetCare), aplicación de gestión veterinaria con agenda, pacientes, vacunas e historial clínico.",
       "Construcción de Fimaza, aplicación móvil con TypeScript y React Native para control de inventario de calzado.",
-      "Desarrollo de Restaurant John Kong con React 19, autenticación con Firebase, gestión de reservas y códigos QR.",
+      "Desarrollo de Restaurant John Kong con React 19, autenticación con Firebase, reservas, pedidos y pagos simulados con Stripe.",
       "Implementación de ClinicaAPI, servicio RESTful en C# con ASP.NET Core (.NET 8), validaciones y borrado lógico.",
-      "Creación de MiPromedio, calculadora de calificaciones ponderadas adaptada a los criterios de evaluación de IDAT."
+      "Creación de Pondera, calculadora de promedio ponderado con validación y persistencia local."
     ],
     techStack: ["C#", "ASP.NET Core (.NET 8)", "React", "React Native", "TypeScript", "Firebase Auth", "MySQL", "Java", "Tailwind CSS"]
   },
@@ -723,7 +777,7 @@ Al iniciarse en la programación, encontrar errores en consola o fallas de compi
 ### Tres hábitos útiles en el desarrollo cotidiano
 
 1. **Leer con atención el mensaje de error y el stack trace**: Analizar la línea exacta y el tipo de excepción antes de buscar soluciones genéricas ayuda a entender la causa raíz del problema.
-2. **Desarrollar proyectos con requerimientos definidos**: Desarrollar proyectos como *VetCare*, *Fimaza* y *MiPromedio* permite enfrentarse a casos de uso prácticos como control de estados, manejo de inventario y validación de datos.
+2. **Desarrollar proyectos con requerimientos definidos**: Desarrollar proyectos como *Huella*, *Fimaza* y *Pondera* permite enfrentarse a casos de uso prácticos como control de estados, manejo de inventario y validación de datos.
 3. **Revisar la documentación oficial**: Consultar las fuentes oficiales de frameworks y librerías permite escribir código más ordenado y actualizado.
 `
   },
@@ -741,7 +795,7 @@ Al iniciarse en la programación, encontrar errores en consola o fallas de compi
     content: `
 ### Adopción del diseño utilitario
 
-Al trabajar en proyectos como **Restaurant John Kong** y **NextCARD**, el uso de utilidades CSS permitió agilizar la maquetación sin perder consistencia en el espaciado y la paleta de colores.
+Al trabajar en proyectos como **Restaurant John Kong** y **Tarjeta Interactiva**, el uso de utilidades CSS permitió agilizar la maquetación sin perder consistencia en el espaciado y la paleta de colores.
 
 ---
 

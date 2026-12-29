@@ -293,7 +293,7 @@ export const ContactSection: React.FC = () => {
                         className={`rk-field ${errors.name ? 'rk-field-error' : ''}`}
                       />
                       {errors.name && (
-                        <span className="mt-1 block text-[11px] text-red-400">{errors.name}</span>
+                        <span className="mt-1 block text-[11px] text-[var(--rk-cyan)]">{errors.name}</span>
                       )}
                     </div>
 
@@ -310,7 +310,7 @@ export const ContactSection: React.FC = () => {
                         className={`rk-field ${errors.email ? 'rk-field-error' : ''}`}
                       />
                       {errors.email && (
-                        <span className="mt-1 block text-[11px] text-red-400">{errors.email}</span>
+                        <span className="mt-1 block text-[11px] text-[var(--rk-cyan)]">{errors.email}</span>
                       )}
                     </div>
                   </div>
@@ -328,7 +328,7 @@ export const ContactSection: React.FC = () => {
                       className={`rk-field ${errors.subject ? 'rk-field-error' : ''}`}
                     />
                     {errors.subject && (
-                      <span className="mt-1 block text-[11px] text-red-400">{errors.subject}</span>
+                      <span className="mt-1 block text-[11px] text-[var(--rk-cyan)]">{errors.subject}</span>
                     )}
                   </div>
 
@@ -345,7 +345,7 @@ export const ContactSection: React.FC = () => {
                       className={`rk-field resize-y ${errors.message ? 'rk-field-error' : ''}`}
                     />
                     {errors.message && (
-                      <span className="mt-1 block text-[11px] text-red-400">{errors.message}</span>
+                      <span className="mt-1 block text-[11px] text-[var(--rk-cyan)]">{errors.message}</span>
                     )}
                   </div>
 

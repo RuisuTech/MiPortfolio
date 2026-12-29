@@ -34,7 +34,7 @@ describe('portfolioData', () => {
 
     it('should highlight the three main case studies', () => {
       const caseStudies = projectsData.filter((p) => p.caseStudy);
-      expect(caseStudies.map((p) => p.title)).toEqual(['Fimaza', 'NextWAIFU', 'ConverSAfe']);
+      expect(caseStudies.map((p) => p.title)).toEqual(['Fimaza', 'NextWAIFU', 'Huella']);
       caseStudies.forEach((project) => {
         expect(project.problem).toBeTruthy();
         expect(project.approach).toBeTruthy();
